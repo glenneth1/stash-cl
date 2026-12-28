@@ -23,7 +23,7 @@ A GNU Stow replacement written in Common Lisp with enhanced tree folding and int
 - ✅ **Conflicts Flag** - List all conflicts without taking action with --conflicts
 - ✅ **Interactive Mode** - Prompt on conflicts with diff display with --interactive/-I
 - ✅ **Progress Indicators** - Progress tracking with [N/Total] percentage display
-- ✅ **Expanded Test Suite** - Unit tests (26 tests) + integration tests (50 assertions)
+- ✅ **Expanded Test Suite** - Unit tests (26 tests) + integration tests (58 assertions)
 
 ### Enhancements Over GNU Stow
 - **Smart Partial Folding** - Keeps subdirectories folded when possible
@@ -226,7 +226,7 @@ make test-integration
 
 The test suite includes:
 - **Unit tests** (test-unit.lisp): 26 tests covering config parsing, path utilities, file operations, and task planner
-- **Integration tests** (test-integration.sh): 50 assertions covering CLI features including stash, unstash, deploy, list, conflicts, config files, shell completion, ignore patterns, import, and more
+- **Integration tests** (test-integration.sh): 58 assertions covering CLI features including stash, unstash, deploy, list, conflicts, config files, shell completion, ignore patterns, import, and more
 
 ## Project Structure
 

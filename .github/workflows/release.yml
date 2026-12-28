@@ -38,7 +38,14 @@ jobs:
       - name: Rename binary
         run: mv stash stash-linux-x86_64
 
+      # checkout fetches the tag without its message, which holds the notes
+      - name: Extract release notes
+        run: |
+          git fetch --force origin "$GITHUB_REF:$GITHUB_REF"
+          git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > /tmp/release-notes.md
+
       - name: Upload to release
         uses: softprops/action-gh-release@v2
         with:
           files: stash-linux-x86_64
+          body_path: /tmp/release-notes.md

@@ -30,7 +30,7 @@ sudo make install
 
 ```bash
 pkgname=stash-cl
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Enhanced dotfile and package manager with intelligent tree folding"
 arch=('x86_64')
@@ -68,11 +68,11 @@ install -Dm644 stash.1 %{buildroot}%{_mandir}/man1/stash.1
 
 ```bash
 # Create release tarball
-tar czf stash-cl-0.2.0-linux-x86_64.tar.gz stash stash.1 README.md
+tar czf stash-cl-0.3.0-linux-x86_64.tar.gz stash stash.1 README.md
 
 # Users extract and install
-tar xzf stash-cl-0.2.0-linux-x86_64.tar.gz
-cd stash-cl-0.2.0
+tar xzf stash-cl-0.3.0-linux-x86_64.tar.gz
+cd stash-cl-0.3.0
 sudo install -m 755 stash /usr/local/bin/
 sudo install -m 644 stash.1 /usr/local/share/man/man1/
 
@@ -97,7 +97,7 @@ After installation, users can verify:
 
 ```bash
 $ stash --version
-stash-cl version 0.2.0
+stash-cl version 0.3.0
 Common Lisp rewrite of GNU Stow replacement
 
 $ stash --help

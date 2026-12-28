@@ -69,10 +69,10 @@
 
 - [x] **Expand automated test suite** (HIGH) ✅ COMPLETE
   - [x] Unit tests (test-unit.lisp) - 26 tests, 35 assertions
-  - [x] Integration tests (test-integration.sh) - 50 assertions
+  - [x] Integration tests (test-integration.sh) - 58 assertions
   - [x] Tests cover: config parsing, paths, file ops, task planner, CLI features
   - [x] Tests cover: stash, unstash, deploy, list, conflicts, config, completion
-  - **Result**: All tests passing (26 unit + 50 integration)
+  - **Result**: All tests passing (26 unit + 58 integration)
 
 - [x] **Executable compression** (MEDIUM) ✅ COMPLETE
   - [x] Implement SBCL compression (level 9)
