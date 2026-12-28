@@ -124,10 +124,9 @@ TARGET is the symlink path, SOURCE is what it points to."
 (defun delete-directory (path)
   "Delete directory at PATH."
   (log-action "DELETE-DIR" path)
+  ;; Older UIOP versions only accept a pathname object here, not a string.
   (uiop:delete-directory-tree
-   (if (uiop:directory-pathname-p path)
-       path
-       (concatenate 'string path "/"))
+   (uiop:parse-native-namestring (namestring path) :ensure-directory t)
    :validate t))
 
 (defun move-source-to-target (source target)
