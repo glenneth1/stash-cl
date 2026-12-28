@@ -642,10 +642,9 @@ Returns two values: count of active symlinks, and total files in package."
                               (format nil "~A/~D"
                                       (stash-cl/colors:color-yellow "partial")
                                       symlink-count)))))
-                      (format t "  ~A~A~A  [~A]  (~D file~:P)~%"
+                      (format t "  ~A~A  [~A]  (~D file~:P)~%"
                               (stash-cl/colors:color-bold pkg)
                               (make-string (max 1 (- 20 (length pkg))) :initial-element #\space)
-                              status-str
                               status-str
                               total-count)))
                   (format t "  ~A~A  [~A]~%"

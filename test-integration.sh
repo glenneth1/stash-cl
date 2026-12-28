@@ -352,6 +352,10 @@ echo "mine" > "$TARGET_DIR/.config/other/conf"
 assert_symlink "$TARGET_DIR/.config/app" "populated dir: package dir linked"
 assert_file_exists "$TARGET_DIR/.config/other/conf" "populated dir: existing file kept"
 
+OUT=$("$STASH" --list --dir "$STASH_DIR" --target "$TARGET_DIR" 2>&1)
+STATUS_COUNT=$(echo "$OUT" | grep vim | grep -o "stashed" | wc -l || true)
+assert_exit_code "$STATUS_COUNT" 1 "list: shows each status once"
+
 # =========================================
 # Cleanup
 # =========================================
