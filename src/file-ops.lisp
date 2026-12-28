@@ -128,7 +128,7 @@ TARGET is the symlink path, SOURCE is what it points to."
    (if (uiop:directory-pathname-p path)
        path
        (concatenate 'string path "/"))
-   :validate nil))
+   :validate t))
 
 (defun move-source-to-target (source target)
   "Move SOURCE to TARGET."

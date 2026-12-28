@@ -27,7 +27,7 @@
 
 ;; Force recompile of all stash-cl source files
 (format t "Force recompiling stash-cl source...~%")
-(asdf:load-system :stash-cl :force :all)
+(asdf:load-system :stash-cl :force t)
 
 ;; Build the executable with compression
 (format t "~%Creating compressed executable...~%")
