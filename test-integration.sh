@@ -327,6 +327,32 @@ OUT=$("$STASH" -vv --dir "$STASH_DIR" --target "$TARGET_DIR" emacs 2>&1)
 assert_contains "$OUT" "Folding" "verbose: shows folding info"
 
 # =========================================
+echo "--- Test Group: Existing Directories ---"
+# =========================================
+
+mkdir -p "$STASH_DIR/app/.config/app"
+echo "setting" > "$STASH_DIR/app/.config/app/conf"
+echo "docs" > "$STASH_DIR/app/README.md"
+echo "skip" > "$STASH_DIR/app/skip.log"
+
+rm -rf "$TARGET_DIR"
+mkdir -p "$TARGET_DIR/.config"
+EXIT_CODE=0
+OUT=$("$STASH" --dir "$STASH_DIR" --target "$TARGET_DIR" --ignore '*.log' app 2>&1) || EXIT_CODE=$?
+assert_exit_code "$EXIT_CODE" 0 "empty dir: stash succeeds"
+assert_file_exists "$TARGET_DIR/.config/app/conf" "empty dir: package file reachable"
+assert_contains "$OUT" "    $TARGET_DIR/.config/app$" "destinations: shows app directory"
+assert_not_contains "$OUT" "README.md" "destinations: omits default ignores"
+assert_not_contains "$OUT" "skip.log" "destinations: omits --ignore matches"
+
+rm -rf "$TARGET_DIR"
+mkdir -p "$TARGET_DIR/.config/other"
+echo "mine" > "$TARGET_DIR/.config/other/conf"
+"$STASH" --dir "$STASH_DIR" --target "$TARGET_DIR" --ignore '*.log' app >/dev/null 2>&1 || true
+assert_symlink "$TARGET_DIR/.config/app" "populated dir: package dir linked"
+assert_file_exists "$TARGET_DIR/.config/other/conf" "populated dir: existing file kept"
+
+# =========================================
 # Cleanup
 # =========================================
 

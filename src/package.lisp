@@ -285,7 +285,8 @@
                 #:expand-home)
   (:import-from #:stash-cl/package-mgmt
                 #:make-package-info
-                #:read-ignore-patterns)
+                #:read-ignore-patterns
+                #:should-ignore-with-overrides-p)
   (:import-from #:stash-cl/tree
                 #:analyze-tree
                 #:plan-operations)

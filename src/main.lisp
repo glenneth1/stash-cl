@@ -449,12 +449,44 @@ Scans target directory and moves non-symlink files that would conflict into the 
       
       adopted-count)))
 
+(defun get-package-destination-summary (package-path target-dir &key ignore-patterns override-patterns)
+  "Get summary of destination paths for a package.
+For directories like .config, descends one level to show actual app dirs.
+Entries matching IGNORE-PATTERNS are omitted unless OVERRIDE-PATTERNS match."
+  (labels ((entry-name (path)
+             (file-namestring (string-right-trim "/" (namestring path))))
+           (entries (dir)
+             (remove-if (lambda (path)
+                          (should-ignore-with-overrides-p (entry-name path)
+                                                          ignore-patterns
+                                                          override-patterns))
+                        (append (uiop:directory-files dir)
+                                (uiop:subdirectories dir))))
+           (destination (&rest names)
+             (format nil "~A/~{~A~^/~}" target-dir names)))
+    (loop for entry in (entries package-path)
+          for name = (entry-name entry)
+          ;; For common parent dirs like .config, .local, show their children
+          if (and (uiop:directory-pathname-p entry)
+                  (member name '(".config" ".local" ".cache") :test #'string=))
+            append (loop for child in (entries entry)
+                         collect (destination name (entry-name child)))
+          else
+            collect (destination name))))
+
 (defun handle-stash-with-folding (package stash-dir target-dir &key simulate adopt cli-patterns defer-patterns override-patterns)
   "Stash PACKAGE using task planner and folding."
   
   (format t "~%Stashing package: ~A~%" package)
   (format t "  From: ~A~%" stash-dir)
-  (format t "  To: ~A~%~%" target-dir)
+  ;; Show actual destination paths
+  (let* ((package-path (resolve-package-path package stash-dir))
+         (dest-paths (get-package-destination-summary
+                      package-path target-dir
+                      :ignore-patterns (append (read-ignore-patterns package-path)
+                                               cli-patterns defer-patterns)
+                      :override-patterns override-patterns)))
+    (format t "  To:~:[ ~A~%~;~*~%~{    ~A~%~}~]~%" dest-paths target-dir dest-paths))
   
   ;; Initialize planner
   (init-planner stash-dir target-dir)
